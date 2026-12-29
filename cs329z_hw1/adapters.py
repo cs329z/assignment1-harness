@@ -44,7 +44,7 @@ from cs329z_hw1.types import (
 # Part 1: LLM pipelines
 # ======================================================================
 
-
+from cs329z_hw1.pipelines.priority import classify_priority
 def run_priority(email: Email, lm: LMCallable) -> dict:
     """Problem (priority).
 
@@ -61,7 +61,8 @@ def run_priority(email: Email, lm: LMCallable) -> dict:
     * The function does not raise and does not modify ``email``.
     * Live: at least 85% agreement with tests/fixtures/priority_gold.json.
     """
-    raise NotImplementedError
+    #raise NotImplementedError
+    return classify_priority(email, lm)
 
 
 def run_daily_digest(emails: list[Email], lm: LMCallable) -> str:
@@ -79,7 +80,9 @@ def run_daily_digest(emails: list[Email], lm: LMCallable) -> str:
       site that email is about; it contains no term listed for the gold
       ignore emails.
     """
-    raise NotImplementedError
+    from cs329z_hw1.pipelines.daily_digest import build_daily_digest
+
+    return build_daily_digest(emails, lm)
 
 
 def run_bm25_build(docs: list[str]) -> Any:
@@ -92,7 +95,9 @@ def run_bm25_build(docs: list[str]) -> Any:
     back to ``run_bm25_search``. The index over the archive must build in
     under 15 seconds.
     """
-    raise NotImplementedError
+    from cs329z_hw1.pipelines.bm25 import build_bm25_index
+
+    return build_bm25_index(docs)
 
 
 def run_bm25_search(index: Any, query: str, k: int) -> list[tuple[int, float]]:
@@ -113,7 +118,9 @@ def run_bm25_search(index: Any, query: str, k: int) -> list[tuple[int, float]]:
       query on average over the archive, and 2 ms for a term that occurs in
       3 of 200,000 documents.
     """
-    raise NotImplementedError
+    from cs329z_hw1.pipelines.bm25 import search_bm25
+
+    return search_bm25(index, query, k)
 
 
 def run_email_qa(
